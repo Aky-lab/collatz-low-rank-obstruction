@@ -1,0 +1,130 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype,xcolor}
+\definecolor{ink}{HTML}{155764}
+\usepackage[colorlinks,allcolors=ink,pdfauthor={Akram Younso (project director and contact)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\rs}[2]{\href{https://rstation.ai/problems/collatz/papers/#1}{#2, rStation #1}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\title{\bfseries\color{ink}Low-Rank Prediction Fails Near the Floor of Collatz Trajectories}
+\author{Akram Younso\\ \small Project director and contact person\\
+\small\href{mailto:AkramYounso@protonmail.com}{AkramYounso@protonmail.com}}
+\date{31 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let a segment of the accelerated Collatz map stay above $X$ for at least $X^\tau$ steps, with no ceiling. A fitted real recurrence of fixed order predicts at most a power-small fraction of its states simultaneously to accuracy $X^\epsilon$ and at height at most $X^{1+\epsilon}$, provided no value occurs more than $X^\epsilon$ times. We prove the corresponding matrix theorem for arbitrary fitted low-rank arrays. Its proof combines rotation estimates with a restriction on the low binary digits of states near the floor.
+\end{abstract}
+\section{Precision, height and repetition}
+A column follows $x_{i+1}=(3x_i+1)/2^{v_2(3x_i+1)}$ on positive odd integers. We work with real ranks of matrices. An accuracy test at a cell of an observed array $x$ against a real array $B$ means
+\begin{equation}\label{hit}
+ x_{it}\le X^{1+\epsilon},\qquad |x_{it}-B_{it}|\le X^\epsilon.
+\end{equation}
+\begin{theorem}\label{array}
+Fix $\sigma,\tau>0$ and an integer $d\ge0$. There is $\epsilon>0$ such that for all large $X$ the following holds. Observe $P\ge X^\sigma$ columns for $N\ge X^\tau$ consecutive rows with every state at least $X$. Choose any $B$ of rank at most $d$. Mark any cells satisfying \eqref{hit} with each value marked at most $X^\epsilon$ times per row. There are at most $NP X^{-\epsilon}$ marks.
+\end{theorem}
+\begin{corollary}\label{path}
+For fixed $\tau>0,d\ge0$, with a possibly smaller exponent, at most $nX^{-\epsilon}$ positions satisfy \eqref{hit} in a segment of $n\ge X^\tau$ states above or equal to $X$, each occurring at most $X^\epsilon$ times, against any fitted homogeneous constant-coefficient recurrence of order at most $d$. One may partition the segment arbitrarily into intervals of length at least $X^\tau$ and refit separately on each.
+\end{corollary}
+This includes a fixed number of Fourier modes with freely chosen real frequencies, since each sinusoid satisfies a real recurrence of order at most two and annihilators multiply. The result tests a fraction of all dates. If there are very few low dates it need not say anything about accuracy relative to those dates alone. Repetition control matters even for matrices, since identical columns give rank one.
+
+Classical parity coding goes back to Terras \cite{terras}. A related use of differencing for Collatz trajectories is the additive energy estimate \cite{energy}, which counts exact four-term coincidences. Here the coefficients of a fitted model need not be integral or bounded. We use row subtraction after rescaling to make rounding the coefficients affordable. For the only arithmetic input to the rotation estimate we use a standard bound for linear forms in logarithms \cite{bw}.
+
+\section{Rotation with a moving target}
+Write $\theta=\log_2 3$, $e(u)=\exp(2\pi i u)$ and $w_j=\{w+j\theta\}$. Throughout this section $j$ ranges over a block of $\floor{X^\nu}$ consecutive integers, where $\nu>0$ is fixed.
+\begin{lemma}\label{rot}
+Given fixed $0<a<A$, there exists $\beta>0$ such that
+\[
+ \abs{\E_j e(\alpha 2^{w_j})}\ll X^{-\beta}
+ \qquad(X^a\le|\alpha|\le X^A),
+\]
+uniformly in $w$ and the block.
+\end{lemma}
+\begin{proof}
+We first record a derivative estimate. For fixed $k\ge2$ and $0<\delta<1/2$, if $|f^{(k)}|\asymp\lambda$ on an interval of length $M$ with
+$M^{-k+\delta}\le\lambda\le M^{-\delta}$, its mean exponential sum saves a fixed power of $M$. For $k=2$ the classical second derivative test \cite[Chapter 2]{gk} gives $O(\sqrt\lambda+1/(M\sqrt\lambda))$. For the induction write $\lambda=M^{-u}$. Choose
+\[
+ v\in[\delta/4,1-\delta/4]\cap[u-(k-1)+\delta/2,u-\delta/2].
+\]
+The ranges meet for $\delta\le u\le k-\delta$. Apply van der Corput differencing with $H=\floor{M^v}$. The square of the normalized sum is bounded by a constant times $1/H$ plus the mean absolute normalized correlation over $1\le h\le H$. Discard $h<HM^{-\delta/4}$ trivially. The remaining difference phases have $(k-1)$st derivative comparable to $h\lambda$ by constant sign. This lies within the inductive range with $\delta/8$ for large $M$, since lengths are $M-O(H)$. This proves the estimate.
+
+As $2,3$ are multiplicatively independent, \cite{bw} gives $\|h\theta\|\gg h^{-C}$ for a fixed $C\ge1$ by taking the nearest integer to $h\theta$. Choose $1\le h\le X^{\nu/(4C)}$ with $\Delta=\|h\theta\|\ll X^{-\nu/(4C)}$ by pigeonholing. Thus $X^{\nu/(4C)}\ll M=1/\Delta\ll X^{\nu/4}$. Split into progressions of step $h$ and then at every wrap of the angle. At most $O(hM)$ terms are in incomplete runs. On a full run of length $M+O(1)$ the phase is $\alpha 2^{u_0\pm j\Delta}$ in local indices. Its $k$th derivative has size comparable to $|\alpha|M^{-k}$. Choose fixed $k$ large enough that $X^A\le M^{k-1}$ eventually and then $\delta>0$ small enough that $X^a\ge M^{2\delta}$. The estimate applies uniformly, and incomplete runs cost a power-small fraction.
+\end{proof}
+\begin{lemma}\label{move}
+Let $z_t$ be at least $X^c$ distinct integers of size at most $X^A$ in absolute value, $c>0$. Take arbitrary real $u_j$, $1/2\le b\le2$, and sets $\mathcal R_j$ of at most $q^{0.96}$ residues modulo $q=2^{\floor{\xi\log_2 X}}$. For each sufficiently small fixed $\xi>0$, independent uniform $j,t$ satisfy
+\[
+ \Pr(\operatorname{dist}(b2^{w_j}z_t+u_j,\mathcal R_j+q\Z)\le X^{\xi/100})\ll X^{-\xi/100}.
+\]
+\end{lemma}
+\begin{proof}
+For $1\le h\le q$, Cauchy--Schwarz and expansion bound
+\[
+ \left(\E_j\abs{\E_t e(h b2^{w_j}z_t/q)}\right)^2
+ \le \E_{t,t'}\abs{\E_j e(h b2^{w_j}(z_t-z_{t'})/q)} .
+\]
+Pairs closer than $X^{c/2}$ have mass $O(X^{-c/2})$. Else use Lemma~\ref{rot} with powers $c/4,A+2$ and $\xi<c/8$. Thus the unsquared left mean is $O(X^{-\beta_0})$ uniformly for some $\beta_0>0$ independent of $\xi$.
+
+For a target $r$ take the squared modulus of the mean of $e(h(b2^{w_j}z_t+u_j-r)/q)$ over $0\le h<\floor{q/(8X^{\xi/100})}$. On a hit this is at least $1/2$ by the real part. Expand the square and sum over targets. Diagonal terms and then nonzero frequencies give the bound
+$O(q^{0.96}(X^{\xi/100}/q+X^{-\beta_0}))$ since the translation and target contribute phases of modulus one. Take $\xi<\beta_0/2$.
+\end{proof}
+
+\section{Extracting a common translation}
+Suppose Theorem~\ref{array} fails along unbounded $X$ with $\epsilon\to0$. Thin each row to one mark per marked value. The fraction remaining is at least $X^{-2\epsilon}$. By averaging take a block of $\floor{X^{\min(\tau,1)/2}}$ rows retaining density $X^{-o(1)}$, discarding the negligible incomplete block. Leave the final $\lceil2\log_2 X\rceil$ rows unmarked. Reindex from zero and let $N$ now denote this shortened length, so $N\ge X^{\tau'}$ for $\tau'=\min(\tau,1)/3$ eventually.
+
+Let $E_{it}$ count halvings before row $i$ and choose integers $b_t$ with $2^{b_t}x_{0t}\in[U,2U)$, $U=X^{1+\epsilon}$. Set
+\[
+ Y_{it}=2^{b_t+E_{it}-i\theta}x_{it},\quad
+ w_i=\{i\theta\},\quad Z_{it}=2^{w_i}Y_{it}.
+\]
+Exactly $Y_{i+1,t}/Y_{it}=1+1/(3x_{it})$. Thus $U\le Y_{it}<3U$ by $N\le\sqrt X$, and $|Y_{i+1,t}-Y_{it}|\le X^{o(1)}$ everywhere. On marks $Z_{it}/x_{it}$ is a power of two in $[1,6U/X]$. Keep the most frequent such power, losing a factor at most $O(1+\log X)$. Multiply $B$ by this common power to get a rank-at-most-$d$ array approximating $Z$ on the retained marks to $X^{o(1)}$. There $Z$ consists of row-wise distinct integers at most $X^2$ eventually.
+
+\paragraph{Few low digits.}
+Take $l=\floor{\xi\log_2 X}$, $0<\xi<1/2$. Apply $l$ shortcut steps to a marked $x$, dividing by two on even inputs and applying $(3v+1)/2$ on odd inputs. The endpoint $y$ is at least $X$ because each intervening run ends at an observed odd state. If $k$ inputs were odd, composition gives
+\[
+ 2^lX\le2^ly=3^kx+W,\qquad 0\le W\le3^k(2^l-1),
+\]
+by summing the possible contributions $2^j3^{\#\text{later odd steps}}$. Thus $k\ge l/\theta-o(l)>5l/8$ eventually, since $3^5<2^8$. Each parity list determines $x\bmod 2^l$ because $3^k$ is odd. Weighting lists by $(5/3)^k$ bounds their number by
+\[
+ (8/3)^l(5/3)^{-5l/8}<2^{0.96l},
+\]
+as $8^{200}<(3^3\cdot5^5)^{25}2^{192}$. The common integer multiplier cannot increase this residue count.
+
+\paragraph{Choosing reference columns.}
+Write $\rho=X^{-o(1)}$ for the remaining density. Choose $d+1$ columns independently with replacement. Convexity gives expected common marked row fraction at least $\rho^{d+1}$. In each tuple express one approximating column by the others with coefficients bounded by one, by dividing a dependence by its largest coefficient in modulus. Some distinguished position contributes at least $\rho^{d+1}/(d+1)$ to the expectation. Fix its other columns $t_1,\ldots,t_d$ retaining this lower bound, counting zero for a different distinguished position. At least a fraction $\rho^{d+1}/(2d+2)$ of free columns $t$ have at least this same fraction of rows marked throughout the tuple with
+\[
+ Z_{it}=\sum_k c_{tk} Z_{i,t_k}+O(X^{o(1)}),\qquad |c_{tk}|\le1.
+\]
+Indeed removing columns below half the mean loses at most half the mean. This includes $d=0$.
+
+Put $\nu=\min(\sigma,\tau',1)/(1000(d+1))$. Bin each coefficient at mesh $X^{-2\nu}$. Some bin has at least $X^{\sigma-2d\nu-o(1)}\ge X^{\sigma/2}$ columns. Let $c_k$ denote its centers. In this bin some complete block of $\floor{X^\nu}$ consecutive rows has retained density $p=X^{-o(1)}$, by averaging as before. Two uniform independent rows share at least $p^2$ of the columns in expectation by convexity. Fix a row $i$ attaining this mean over $j$, restrict to columns retained at $i$, and keep at $j$ those also retained there. At least $p^2 X^{\sigma/2}\ge X^{\sigma/3}$ columns remain at $i$ and the new incidence density is at least $p^2$.
+
+For every such incidence put $a_j=2^{w_j-w_i}$. Subtract the relation at $i$ multiplied by $a_j$ from that at $j$. Then
+\[
+ Z_{jt}=a_j Z_{it}+u_j+O(X^{o(1)}),\qquad
+ u_j=\sum_k c_k(Z_{j,t_k}-a_jZ_{i,t_k}).
+\]
+Here each parenthesis is $2^{w_j}(Y_{j,t_k}-Y_{i,t_k})=O(X^{\nu+o(1)})$. Rounding after subtraction therefore costs $O(dX^{-\nu+o(1)})$. Apply Lemma~\ref{move} with $z_t=Z_{it}$, $c=\sigma/3$, $A=2$, $b=2^{-w_i}$ and the actual marked residue sets. Choose $\xi$ fixed sufficiently small, so the subpower error eventually fits the tolerance. The incidence density $p^2$ contradicts the power saving. This proves Theorem~\ref{array}.
+
+\begin{proof}[Proof of Corollary~\ref{path}]
+Take $h=\floor{n/4}$ shifts as columns of length $n-h+1$ with entries $x_{i+t}$, $0\le t<h$. The shifted predictor has rank at most $d$ by the recurrence. Each value has at most the allowed multiplicity per row. If $H$ indices hit, at least $H^2/16$ cells hit, since each multiplicity below $h$ occurs at only two indices and $h\ge H/8$ for large $n$. Apply the theorem with both exponents $\tau/2$, take the square root and reduce the final exponent to absorb constants. Summing the uniform estimates over separate intervals permits the refits.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{terras} R. Terras, A stopping time problem on the positive integers, Acta Arith. 30 (1976), 241--252.
+\bibitem{energy} lean\_assurance\_lab, \rs{357}{A uniform power saving for the additive energy of Collatz trajectories} (2026).
+\bibitem{bw} A. Baker and G. W\"ustholz, \href{https://doi.org/10.1515/crll.1993.442.19}{Logarithmic forms and group varieties}, J. reine angew. Math. 442 (1993), 19--62.
+\bibitem{gk} S. W. Graham and G. Kolesnik, Van der Corput's Method of Exponential Sums, London Math. Soc. Lecture Note Series 126, Cambridge University Press, 1991.
+\end{thebibliography}
+
+\paragraph{Contributions and verification.}
+Akram Younso directed the project. OpenAI Codex agents developed the arguments, prepared the text and ran the checks. The accompanying repository lists the scope of each Lean result and computational certificate.
+\paragraph{Research support.}
+We welcome support from AI research laboratories for access to models and computing resources to extend these arguments and their formal verification.
+\end{document}

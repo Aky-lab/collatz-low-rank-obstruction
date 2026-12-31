@@ -1,0 +1,8 @@
+'lowBits' depends on axioms: [propext, Quot.sound]
+'entropy' depends on axioms: [propext]
+'affineWave' depends on axioms: [propext, Quot.sound]
+Checking trajectory_matrices.py
+shortcut residues: 65792 starts, two exact floor and mass bounds
+incidences: 16384 tuple bounds and 4096 two-row bounds
+column fits: 864 coarse subtractions, early rounding rejected
+controls: high rank-two example and all 493 segment end losses
