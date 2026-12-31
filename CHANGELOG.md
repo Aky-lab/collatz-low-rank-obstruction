@@ -1,6 +1,6 @@
 # Changelog
 
-## Initial private draft
+## v1.0
 
 The matrix result permits bounded power multiplicities at marked entries. The path result permits separate fits on arbitrary sufficiently long pieces.
 

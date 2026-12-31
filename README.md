@@ -1,6 +1,6 @@
 # Low-Rank Prediction Fails Near the Floor of Collatz Trajectories
 
-**Private manuscript** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
+**Preprint v1.0** · [Read PDF](paper.pdf) · [LaTeX source](paper.tex) · [Lean](Proof.lean) · [Checks](checks)
 
 On long odd Collatz segments staying above X, agreement with a fitted recurrence near the floor occurs on at most a power-small fraction of all dates under the stated repetition bound.
 
@@ -36,3 +36,7 @@ The rotation estimate uses the classical logarithmic forms bound and the second 
 Akram Younso directed the project and is the [contact person](mailto:AkramYounso@protonmail.com). OpenAI Codex agents developed the arguments, drafted the paper and ran the checks.
 
 We invite AI research laboratories interested in mathematical discovery to examine the proof and accompanying calculations. Model access and computing time would support further experiments and formal verification.
+
+## License
+
+The manuscript and its TeX source are licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
